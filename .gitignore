@@ -1,0 +1,17 @@
+/audit/
+/plot/
+/sets/
+/geo/
+/pipe/outputs/
+/pipe/inputs/work/files/
+/pipe/inputs/inv/investigations/*/data/
+/sequence.py
+/downstream.py
+__pycache__/
+.venv/
+.env*
+*.log
+/pipe/inputs/
+/pipe/released_tables/
+/src/tables/
+/src/raw_read_qc_full/
