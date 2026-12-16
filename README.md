@@ -2,7 +2,9 @@
 
 Andrew Ring and Yaguang Xi · University of Georgia
 
-[Zenodo archive, all versions](https://doi.org/10.5281/zenodo.25299880)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304593.svg)](https://doi.org/10.5281/zenodo.25304593)
+
+Cite [version 1.1.0](https://doi.org/10.5281/zenodo.25304593) for the manuscript analysis. [Zenodo archive, all versions](https://doi.org/10.5281/zenodo.25299880)
 
 ## Reproduce the study
 
