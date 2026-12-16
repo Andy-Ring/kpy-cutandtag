@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite this version of the analysis software and the associated paper."
-title: "Control-library and baseline sensitivity in a CUT&Tag reanalysis of histone lysine pyruvylation under oxamate"
+title: "Control library and baseline choices affect the association between histone lysine pyruvylation and gene expression after oxamate treatment"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 license: MIT
 authors:
   - family-names: Ring
@@ -17,4 +17,4 @@ keywords:
   - lysine pyruvylation
   - oxamate
   - reproducibility
-abstract: "Analysis code and figure scripts for the analysis of control-library assignment, baseline adjustment and technical sensitivity in HEK293T promoter profiles."
+abstract: "Analysis code, derived tables and figure scripts for the analysis of control-library assignment, baseline adjustment and technical sensitivity in HEK293T promoter profiles."

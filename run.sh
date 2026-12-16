@@ -4,11 +4,14 @@ cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
 export KPY_PIPELINE=$PWD/pipe KPY_INPUTS=$PWD/pipe/inputs KPY_HEADERS=$PWD/src/tables/raw_read_qc_read_headers.csv
 mkdir -p audit/{logs,tables,legacy} geo pipe/outputs
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "${1:-check}" != offline ]]; then python download.py; fi
+sha256sum -c geo.sha256
 python prepare.py
 case "${1:-check}" in
  check) python independent.py; exit ;;
  figures) python plots.py; python s12.py; exit ;;
- full) python download.py ;;
+ full) ;;
  offline) ;;
  *) echo 'Usage: bash run.sh [check|figures|full|offline]'; exit 2 ;;
 esac

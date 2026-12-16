@@ -1,30 +1,24 @@
-# Control-library and baseline sensitivity in a CUT&Tag reanalysis of histone lysine pyruvylation under oxamate
+# Control library and baseline choices affect the association between histone lysine pyruvylation and gene expression after oxamate treatment
 
 Andrew Ring and Yaguang Xi · University of Georgia
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25299881.svg)](https://doi.org/10.5281/zenodo.25299881)
+[Zenodo archive, all versions](https://doi.org/10.5281/zenodo.25299880)
 
-Cite [version 1.0.0](https://doi.org/10.5281/zenodo.25299881) for the manuscript analysis. The [all-versions DOI](https://doi.org/10.5281/zenodo.25299880) points to the latest archived release.
+## Reproduce the study
 
-This repository contains the analysis and plotting code for the V8.9 study of Kpy, Kla and Kac promoter counts in HEK293T cells. The code covers the corrected S12 and S13 analyses and the S18 and S19 control-library comparisons.
-
-## Study files
-
-This software release excludes study tables, gene-level data and QC files. The public downloads alone are insufficient to reproduce the study. Request the matching V8.9 study inputs and reference tables from the authors, subject to the original data terms. The exact relative paths and SHA-256 digests are in [study.sha256](study.sha256). The study directory should contain both `pipe/` and `src/`. The import command below checks every file before copying it. To test the statistical routine without study files, install the requirements and run `python smoke_test.py`.
-
-## Reproduce the primary estimate
-
-Use Linux or WSL, Python 3.12 and Bash. From the repository root, run
+Version 1.1.0 includes the derived study files. The first run downloads 17 public resources, verifies them and restores 152 analysis paths. No separate author package is needed. See [DATA.md](DATA.md) for provenance, scope and terms. Use Linux or WSL with Python 3.12, Bash, curl and GNU coreutils. Review the data terms before downloading.
 
 ```bash
+git clone --branch v1.1.0 https://github.com/Andy-Ring/kpy-cutandtag.git
+cd kpy-cutandtag
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python prepare.py /path/to/unpacked-study
-bash run.sh check
+python smoke_test.py
+bash run.sh full
 ```
 
-The offline check reconstructs the complete-case set, fits the rank models and computes 2,000 paired genomic-block draws. It checks the basic model, the primary estimate, the count sensitivity in S13, all 17 S18 rows, the fixed-baseline pairs in S19 and their difference of differences. It fails on mismatches. Detailed comparisons are in `audit/independent.csv` and `audit/S13_refit.csv`.
+For a shorter test use `bash run.sh check` in place of the full command. The synthetic test runs without network or study inputs. The short check reconstructs the complete-case set, fits the rank models and computes 2,000 paired genomic-block draws. It checks the basic model, the primary estimate, the count sensitivity in S13, all 17 S18 rows, the fixed-baseline pairs in S19 and their difference of differences. It fails on mismatches. Detailed comparisons are in `audit/independent.csv` and `audit/S13_refit.csv`.
 
 | Check | Expected result |
 | --- | ---: |
@@ -39,7 +33,7 @@ These intervals are conditional on the observed libraries and RNA vector. The Kp
 
 | Command | Purpose |
 | --- | --- |
-| `bash run.sh figures` | Render five main and thirteen supplementary figures from the reference tables after importing the study files. |
+| `bash run.sh figures` | Render five main and thirteen supplementary figures from the reference tables after automated setup. |
 | `python download.py` | Fetch and verify the 17 additional public inputs. |
 | `bash run.sh offline` | Use those cached inputs to run all stages without network access. |
 | `bash run.sh full` | Download missing inputs, verify checksums, run the extended analysis and render all figures. |
@@ -53,7 +47,7 @@ The extended workflow needs curl, sha256sum, awk, sed, and standard GNU utilitie
 - `src/scripts/` and `src/v8_scripts/` handle the fixed-baseline comparison, sequencing-run sensitivities and the Figure 3 forest plot.
 - `legacy.py`, `legacy.sh`, `downstream.sh`, `more.py`, `pathway.py` and `wet.sh` regenerate analyses that contribute to the current paper. The versioned directories identify the provenance of those routines.
 - `plots.py`, `style.py` and `s12.py` produce PDF and PNG files in `plot/figures/`.
-- `src/tables/` holds the locally imported numerical reference data. `audit/comparisons.csv` lists 72 comparisons, including the 35 primary pipeline outputs. A legacy sequence/ATAC table may differ by less than 2 × 10⁻⁸. The check requires agreement to six decimal places there and uses a 10⁻⁹ absolute tolerance elsewhere.
+- `src/tables/` holds the restored numerical reference data. `audit/comparisons.csv` lists 72 comparisons, including the 35 primary pipeline outputs. A legacy sequence/ATAC table may differ by less than 2 × 10⁻⁸. The check requires agreement to six decimal places there and uses a 10⁻⁹ absolute tolerance elsewhere.
 
 ## Data provenance and limits
 

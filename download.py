@@ -19,7 +19,7 @@ def download(item):
     elif name.startswith('gencode'):
         url = f'https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_44/{name}'
     elif name.startswith('42255_'):
-        url = f'https://static-content.springer-cdn.net/esm/art%3A10.1038%2Fs42255-026-01556-2/MediaObjects/{name}'
+        url = f'https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs42255-026-01556-2/MediaObjects/{name}'
     elif name == 'cyto.gz':
         url = 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz'
     else:

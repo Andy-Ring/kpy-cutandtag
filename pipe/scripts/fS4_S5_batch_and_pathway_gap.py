@@ -84,8 +84,8 @@ for k,qq in enumerate(qs):
 ax.axhline(0,color='#536779',lw=0.8); ax.set_xticks(range(4)); ax.set_xticklabels(lab); ax.set_ylabel('Spearman correlation\nbetween response contrasts')
 ax.set_title('Crossed contrasts reflect index structure'); ax.margins(x=0.06); ax.set_ylim(-0.19,0.13); panel_letter(ax,'c')
 ax=axs[1,1]
-items=[('ox','Kpy','V6.9 fully adjusted','oxamate, V6.9 model'),('ox','Kpy','+ batch differences (3 marks)','oxamate, + index diff.'),
-       ('dg','Kpy','V6.9 fully adjusted','2-DG, V6.9 model'),('dg','Kpy','+ batch differences (3 marks)','2-DG, + index diff.'),
+items=[('ox','Kpy','V6.9 fully adjusted','oxamate, primary model'),('ox','Kpy','+ batch differences (3 marks)','oxamate, + index diff.'),
+       ('dg','Kpy','V6.9 fully adjusted','2-DG, primary model'),('dg','Kpy','+ batch differences (3 marks)','2-DG, + index diff.'),
        ('ox','Kpy_batch','batch difference itself vs RNA (fully adjusted)','oxamate, index diff. itself'),('dg','Kpy_batch','batch difference itself vs RNA (fully adjusted)','2-DG, index diff. itself')]
 for k,(rna,mk,mod,l) in enumerate(items):
     r=br[(br.RNA==rna)&(br.mark==mk)&(br.model==mod)].iloc[0]

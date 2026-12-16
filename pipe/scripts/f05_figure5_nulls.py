@@ -44,7 +44,7 @@ gs=fig.add_gridspec(2,2,height_ratios=[1,1.45],wspace=0.8,hspace=0.55)
 ax=fig.add_subplot(gs[0,0])
 for j,(src,col,mk,dy) in enumerate([('V7.5 generator','#9A9A9A','s',-0.18),('recalibrated generator','#0072B2','o',0.18)]):
     d=SRS[SRS.source==src].set_index('statistic').loc[keys]
-    ax.errorbar(d['median'],ys+dy,xerr=[d['median']-d['q2.5'],d['q97.5']-d['median']],fmt=mk,color=col,ms=4,lw=1,capsize=0,label=src)
+    ax.errorbar(d['median'],ys+dy,xerr=[d['median']-d['q2.5'],d['q97.5']-d['median']],fmt=mk,color=col,ms=4,lw=1,capsize=0,label=src.replace('V7.5','initial'))
 ax.scatter(o['median'],ys,marker='|',s=140,color='#D8891C',lw=2,zorder=4,label='observed')
 ax.set_yticks(ys); ax.set_yticklabels([lab[k] for k in keys]); ax.invert_yaxis(); ax.axvline(0,color='#536779',lw=0.6)
 ax.set_xlim(-0.4,0.9); ax.set_xticks([-0.25,0,0.25,0.5,0.75]); ax.set_xlabel('Spearman correlation'); ax.set_title('Recalibration reproduces\nlibrary structure',loc='left')
