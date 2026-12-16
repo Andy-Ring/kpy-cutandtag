@@ -2,6 +2,10 @@
 
 Andrew Ring and Yaguang Xi · University of Georgia
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25299881.svg)](https://doi.org/10.5281/zenodo.25299881)
+
+Cite [version 1.0.0](https://doi.org/10.5281/zenodo.25299881) for the manuscript analysis. The [all-versions DOI](https://doi.org/10.5281/zenodo.25299880) points to the latest archived release.
+
 This repository contains the analysis and plotting code for the V8.9 study of Kpy, Kla and Kac promoter counts in HEK293T cells. The code covers the corrected S12 and S13 analyses and the S18 and S19 control-library comparisons.
 
 ## Study files
